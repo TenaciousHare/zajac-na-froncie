@@ -97,6 +97,8 @@ export function odmien(
   n: number,
   formy: { one: string; few: string; many: string },
 ) {
+  // TS zna kategorie wszystkich języków; po polsku liczby całkowite dają one/few/many,
+  // a ułamek ("other") łapie ?? formy.many niżej
   const kategoria = odmiana.select(n) as keyof typeof formy;
   return `${n} ${formy[kategoria] ?? formy.many}`;
 }
