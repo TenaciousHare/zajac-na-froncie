@@ -22,9 +22,9 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(), // ustaw po istotnej edycji wpisu → trafi do sitemapy jako lastmod
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
-    series: z
-      .enum(Object.keys(serie) as [KluczSerii, ...KluczSerii[]])
-      .optional(),
+    // Object.keys zawsze zwraca string[]; serie to nasz obiekt z serie.ts,
+    // więc wiemy, że są w nim tylko klucze serii
+    series: z.enum(Object.keys(serie) as KluczSerii[]).optional(),
     seriesPart: z.number().optional(),
   }),
 });
