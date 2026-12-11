@@ -4,6 +4,7 @@ import { unified } from "@astrojs/markdown-remark";
 import tailwindcss from "@tailwindcss/vite";
 
 import { remarkReadingTime } from "./src/lib/remark-reading-time.mjs";
+import { rehypeTrailingSlash } from "./src/lib/rehype-trailing-slash.mjs";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import rehypeSlug from "rehype-slug";
@@ -44,6 +45,10 @@ const newestLastmod = [...lastmodBySlug.values()].sort().at(-1);
 // https://astro.build/config
 export default defineConfig({
   site: "https://zajac-na-froncie.netlify.app",
+  // Netlify serwuje strony pod adresem z ukośnikiem na końcu, a wersję bez niego
+  // przekierowuje (301). "always" sprawia, że dev też wymaga ukośnika,
+  // więc link bez niego od razu daje 404 i łatwo go wyłapać.
+  trailingSlash: "always",
   vite: {
     plugins: [tailwindcss()],
   },
@@ -52,6 +57,7 @@ export default defineConfig({
       remarkPlugins: [remarkReadingTime],
       rehypePlugins: [
         rehypeSlug,
+        rehypeTrailingSlash,
         [
           rehypeAutolinkHeadings,
           {
